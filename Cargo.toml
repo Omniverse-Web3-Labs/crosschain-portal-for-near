@@ -1,0 +1,27 @@
+[package]
+name = "cross"
+version = "0.0.1"
+edition = "2018"
+
+[dev-dependencies]
+near-sdk = "4.0.0-pre.4"
+near-sdk-sim = "4.0.0-pre.4"
+
+# remember to include a line for each contract
+cross_chain = { path = "./cross_chain" }
+protocol_sdk = {path = "../../../near-contract-template/protocol_sdk"}
+
+[profile.release]
+codegen-units = 1
+opt-level = "z"
+lto = true
+debug = false
+panic = "abort"
+overflow-checks = true
+
+[workspace]
+# remember to include a member for each contract
+members = [
+  "cross_chain",
+  # "../../../near-contract-template/protocol_sdk"
+]
